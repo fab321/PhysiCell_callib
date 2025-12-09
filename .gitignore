@@ -21,3 +21,7 @@ user_projects/*
 !user_projects/empty.txt
 Studio.zip
 /studio
+output/
+archives/
+*.zip
+*.png
