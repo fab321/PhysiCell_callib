@@ -83,9 +83,6 @@
 using namespace BioFVM;
 using namespace PhysiCell;
 
-void save_to_json( double t );
-
-
 int main( int argc, char* argv[] )
 {
 	// load and parse settings file(s)
@@ -216,8 +213,6 @@ int main( int argc, char* argv[] )
 					
 					save_PhysiCell_to_MultiCellDS_v2( filename , microenvironment , PhysiCell_globals.current_time ); 
 				}
-
-                save_to_json( PhysiCell_globals.current_time ); 
 				
 				PhysiCell_globals.full_output_index++; 
 				PhysiCell_globals.next_full_save_time += PhysiCell_settings.full_save_interval;

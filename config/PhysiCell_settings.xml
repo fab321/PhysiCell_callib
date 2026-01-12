@@ -89,7 +89,7 @@
 	<!-- [-750,750]^3 --> 
 	
 	<overall>
-		<max_time units="min">1440</max_time> <!-- 21 days * 24 h * 60 min -->
+		<max_time units="min">2880</max_time> <!-- 21 days * 24 h * 60 min -->
 		<time_units>min</time_units>
 		<space_units>micron</space_units>
 	
@@ -99,14 +99,14 @@
 	</overall>
 	
 	<parallel>
-		<omp_num_threads>4</omp_num_threads>
+		<omp_num_threads>12</omp_num_threads>
 	</parallel> 
 	
 	<save>
 		<folder>output</folder> <!-- use . for root --> 
 
 		<full_data>
-			<interval units="min">30</interval>
+			<interval units="min">60</interval>
 			<enable>true</enable>
 		</full_data>
 		

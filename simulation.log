@@ -1,0 +1,548 @@
+Using config file ./config/PhysiCell_settings.xml ... 
+Disabling automated spring adhesions and detachments!
+Using system clock for random seed
+Setting up RNG with seed 3110766528
+1
+dc? 1
+User parameters in XML config file: 
+Bool parameters:: 
+
+Int parameters:: 
+random_seed: 0 [dimensionless]
+number_of_immune_cells: 7500 [dimensionless]
+
+Double parameters:: 
+immune_activation_time: 20160 [min]
+save_interval_after_therapy_start: 15 [min]
+SVG_interval_after_therapy_start: 3 [min]
+immune_o2_relative_uptake: 0.1 [dimensionless]
+immune_relative_adhesion: 0 [dimensionless]
+immune_relative_repulsion: 5 [dimensionless]
+initial_min_immune_distance_from_tumor: 30 [micron]
+thickness_of_immune_seeding_region: 75 [micron]
+tumor_radius: 250 [micron]
+tumor_mean_immunogenicity: 1 [dimensionless]
+tumor_immunogenicity_standard_deviation: 0.25 [dimensionless]
+
+String parameters:: 
+
+
+WARNING: Setting the random seed again.
+	You probably have set a user parameter called random_seed.
+	Here, we will use the random seed set in user parameters.
+	HOWEVER, as of PhysiCell 1.14.0, you should set the random seed in the <options><random_seed> element in the config file.
+	Future versions of PhysiCell may throw an error here. Kindly remove the user parameter and just use the <options><random_seed> element.
+Setting up RNG with seed 3112757861
+which boundaries?
+1 1 1 1 1 1
+
+Microenvironment summary: microenvironment: 
+
+Mesh information: 
+type: uniform Cartesian
+Domain: [-750,750] micron x [-750,750] micron x [-750,750] micron
+   resolution: dx = 20 micron
+   voxels: 421875
+   voxel faces: 0
+   volume: 3.375e+09 cubic micron
+Densities: (2 total)
+   oxygen:
+     units: mmHg
+     diffusion coefficient: 100000 micron^2 / min
+     decay rate: 0.1 min^-1
+     diffusion length scale: 1000 micron
+     initial condition: 38 mmHg
+     boundary condition: 38 mmHg (enabled: false)
+   immunostimulatory factor:
+     units: dimensionless
+     diffusion coefficient: 1000 micron^2 / min
+     decay rate: 0.016 min^-1
+     diffusion length scale: 250 micron
+     initial condition: 0 dimensionless
+     boundary condition: 0 dimensionless (enabled: false)
+
+Setting up RNG with seed 0
+virtual_wall_at_domain_edge: enabled
+Pre-processing type 0 named cancer cell
+Pre-processing type 1 named immune cell
+Processing cancer cell ... 
+  --------- attachment_elastic_constant = 0.01
+Processing immune cell ... 
+copying data ... 
+cancer cell to immune cell
+Signals: 
+=======
+0 : oxygen
+1 : immunostimulatory factor
+2 : intracellular oxygen
+3 : intracellular immunostimulatory factor
+4 : oxygen gradient
+5 : immunostimulatory factor gradient
+6 : pressure
+7 : volume
+8 : contact with cancer cell
+9 : contact with immune cell
+10 : contact with live cell
+11 : contact with dead cell
+12 : contact with apoptotic cell
+13 : contact with necrotic cell
+14 : contact with other dead cell
+15 : contact with basement membrane
+16 : damage
+17 : damage delivered
+18 : attacking
+19 : dead
+20 : total attack time
+21 : time
+22 : custom:oncoprotein
+23 : custom:elastic_coefficient
+24 : custom:kill_rate
+25 : custom:attachment_lifetime
+26 : custom:attachment_rate
+27 : custom:oncoprotein_saturation
+28 : custom:oncoprotein_threshold
+29 : custom:max_attachment_distance
+30 : custom:min_attachment_distance
+31 : apoptotic
+32 : necrotic
+
+
+Behaviors: 
+=========
+0 : oxygen secretion
+1 : immunostimulatory factor secretion
+2 : oxygen secretion target
+3 : immunostimulatory factor secretion target
+4 : oxygen uptake
+5 : immunostimulatory factor uptake
+6 : oxygen export
+7 : immunostimulatory factor export
+8 : cycle entry
+9 : exit from cycle phase 1
+10 : exit from cycle phase 2
+11 : exit from cycle phase 3
+12 : exit from cycle phase 4
+13 : exit from cycle phase 5
+14 : apoptosis
+15 : necrosis
+16 : migration speed
+17 : migration bias
+18 : migration persistence time
+19 : chemotactic response to oxygen
+20 : chemotactic response to immunostimulatory factor
+21 : cell-cell adhesion
+22 : cell-cell adhesion elastic constant
+23 : adhesive affinity to cancer cell
+24 : adhesive affinity to immune cell
+25 : relative maximum adhesion distance
+26 : cell-cell repulsion
+27 : cell-BM adhesion
+28 : cell-BM repulsion
+29 : phagocytose apoptotic cell
+30 : phagocytose necrotic cell
+31 : phagocytose other dead cell
+32 : phagocytose cancer cell
+33 : phagocytose immune cell
+34 : attack cancer cell
+35 : attack immune cell
+36 : fuse to cancer cell
+37 : fuse to immune cell
+38 : transition to cancer cell
+39 : transition to immune cell
+40 : asymmetric division to cancer cell
+41 : asymmetric division to immune cell
+42 : custom:oncoprotein
+43 : custom:elastic_coefficient
+44 : custom:kill_rate
+45 : custom:attachment_lifetime
+46 : custom:attachment_rate
+47 : custom:oncoprotein_saturation
+48 : custom:oncoprotein_threshold
+49 : custom:max_attachment_distance
+50 : custom:min_attachment_distance
+51 : is_movable
+52 : immunogenicity to cancer cell
+53 : immunogenicity to immune cell
+54 : cell attachment rate
+55 : cell detachment rate
+56 : maximum number of cell attachments
+57 : attack damage rate
+58 : attack duration
+59 : damage rate
+60 : damage repair rate
+
+
+Error: Could not find <cell_rules> section of XML config file.
+       Cannot parse cell rules, so disabling.
+Behavioral rules for cell type cancer cell:
+===================================================
+
+Behavioral rules for cell type immune cell:
+===================================================
+
+Exporting rules to file output/cell_rules_parsed.csv (v3 format) ... 
+Done!
+
+0 :: type:0 name: cancer cell
+	 cycle model: Live (code=5)
+		Phase 0: Live
+		Cycle transitions: 
+		-----------------
+		Live --> Live w mean duration 1388.89 min
+	 death models: 
+		0 : Apoptosis (code=100) with rate 0 1/min
+		death phase transitions: 
+		------------------------
+		Apoptotic --> Debris w mean duration 516 min
+		1 : Necrosis (code=101) with rate 0 1/min
+		death phase transitions: 
+		------------------------
+		Necrotic (swelling) --> Necrotic (lysed) w mean duration 1e-16 min
+		Necrotic (lysed) --> Debris w mean duration 86400 min
+	 key functions: 
+		 migration bias rule: false
+		 custom rule: false
+		 phenotype rule: true
+		 volume update function: true
+		 mechanics function: true
+		 contact function: true
+		 cell division function: false
+	motility (enabled: false in 3D)
+		speed: 0.25 micron/min
+		bias: 0.5 
+		persistence time: 5 min
+		chemotaxis (enabled: false)
+			along 1 * grad(immunostimulatory factor) 
+	mechanics:
+		cell_cell_adhesion_strength: 0
+		cell_cell_repulsion_strength: 10
+		rel max adhesion dist: 1.25
+		cell_BM_adhesion_strength: 4
+		cell_BM_repulsion_strength: 100
+		attachment_elastic_constant: 0.01
+		attachment_rate: 0
+		detachment_rate: 0
+	custom data: 
+		oncoprotein: 1 dimensionless
+		elastic_coefficient: 0.01 1/min
+		kill_rate: 0.06667 1/min
+		attachment_lifetime: 60 min
+		attachment_rate: 0.2 1/min
+		oncoprotein_saturation: 2 dimensionless
+		oncoprotein_threshold: 0.5 dimensionless
+		max_attachment_distance: 18 micron
+		min_attachment_distance: 14 micron
+	custom vector data: 
+			NOTE: custom vector data will eventually be merged with custom data
+1 :: type:1 name: immune cell
+	 cycle model: Live (code=5)
+		Phase 0: Live
+		Cycle transitions: 
+		-----------------
+		Live --> Live w mean duration inf min
+	 death models: 
+		0 : Apoptosis (code=100) with rate 0 1/min
+		death phase transitions: 
+		------------------------
+		Apoptotic --> Debris w mean duration 516 min
+		1 : Necrosis (code=101) with rate 0 1/min
+		death phase transitions: 
+		------------------------
+		Necrotic (swelling) --> Necrotic (lysed) w mean duration 1e-16 min
+		Necrotic (lysed) --> Debris w mean duration 86400 min
+	 key functions: 
+		 migration bias rule: true
+		 custom rule: true
+		 phenotype rule: false
+		 volume update function: true
+		 mechanics function: true
+		 contact function: true
+		 cell division function: false
+	motility (enabled: true in 3D)
+		speed: 1 micron/min
+		bias: 0.5 
+		persistence time: 10 min
+		chemotaxis (enabled: false)
+			along 1 * grad(immunostimulatory factor) 
+	mechanics:
+		cell_cell_adhesion_strength: 0
+		cell_cell_repulsion_strength: 50
+		rel max adhesion dist: 1.25
+		cell_BM_adhesion_strength: 4
+		cell_BM_repulsion_strength: 100
+		attachment_elastic_constant: 0.01
+		attachment_rate: 0
+		detachment_rate: 0
+	custom data: 
+		oncoprotein: 0 dimensionless
+		elastic_coefficient: 0.01 1/min
+		kill_rate: 0.06667 1/min
+		attachment_lifetime: 60 min
+		attachment_rate: 0.2 1/min
+		oncoprotein_saturation: 2 dimensionless
+		oncoprotein_threshold: 0.5 dimensionless
+		max_attachment_distance: 18 micron
+		min_attachment_distance: 14 micron
+	custom vector data: 
+			NOTE: custom vector data will eventually be merged with custom data
+creating 18317 closely-packed tumor cells ... 
+
+Oncoprotein summary: 
+===================
+mean: 0.999418
+standard deviation: 0.249784
+[min max]: [0 1.94565]
+
+Using PhysiCell version 1.14.2
+	Please cite DOI: 10.1371/journal.pcbi.1005991
+	Project website: http://physicell.org
+
+See ALL_CITATIONS.txt for this list.
+current simulated time: 0 min (max: 2880 min)
+total agents: 18317
+interval wall time: 0 days, 0 hours, 0 minutes, and 3.625e-06 seconds 
+total wall time: 0 days, 0 hours, 0 minutes, and 5.042e-06 seconds 
+
+
+Using method diffusion_decay_solver__constant_coefficients_LOD_3D (implicit 3-D LOD with Thomas Algorithm) ... 
+
+current simulated time: 60 min (max: 2880 min)
+total agents: 18589
+interval wall time: 0 days, 0 hours, 1 minutes, and 54.5463 seconds 
+total wall time: 0 days, 0 hours, 1 minutes, and 54.5463 seconds 
+
+current simulated time: 120 min (max: 2880 min)
+total agents: 18830
+interval wall time: 0 days, 0 hours, 2 minutes, and 41.9499 seconds 
+total wall time: 0 days, 0 hours, 4 minutes, and 36.4962 seconds 
+
+current simulated time: 180 min (max: 2880 min)
+total agents: 19079
+interval wall time: 0 days, 0 hours, 2 minutes, and 35.9829 seconds 
+total wall time: 0 days, 0 hours, 7 minutes, and 12.4791 seconds 
+
+current simulated time: 240 min (max: 2880 min)
+total agents: 19302
+interval wall time: 0 days, 0 hours, 1 minutes, and 54.0915 seconds 
+total wall time: 0 days, 0 hours, 9 minutes, and 6.57061 seconds 
+
+current simulated time: 300 min (max: 2880 min)
+total agents: 19508
+interval wall time: 0 days, 0 hours, 1 minutes, and 34.5799 seconds 
+total wall time: 0 days, 0 hours, 10 minutes, and 41.1506 seconds 
+
+current simulated time: 360 min (max: 2880 min)
+total agents: 19725
+interval wall time: 0 days, 0 hours, 2 minutes, and 1.88334 seconds 
+total wall time: 0 days, 0 hours, 12 minutes, and 43.0339 seconds 
+
+current simulated time: 420 min (max: 2880 min)
+total agents: 19959
+interval wall time: 0 days, 0 hours, 1 minutes, and 37.0304 seconds 
+total wall time: 0 days, 0 hours, 14 minutes, and 20.0643 seconds 
+
+current simulated time: 480 min (max: 2880 min)
+total agents: 20218
+interval wall time: 0 days, 0 hours, 1 minutes, and 52.1998 seconds 
+total wall time: 0 days, 0 hours, 16 minutes, and 12.2641 seconds 
+
+current simulated time: 540 min (max: 2880 min)
+total agents: 20462
+interval wall time: 0 days, 0 hours, 2 minutes, and 5.81202 seconds 
+total wall time: 0 days, 0 hours, 18 minutes, and 18.0761 seconds 
+
+current simulated time: 600 min (max: 2880 min)
+total agents: 20705
+interval wall time: 0 days, 0 hours, 11 minutes, and 4.39543 seconds 
+total wall time: 0 days, 0 hours, 29 minutes, and 22.4716 seconds 
+
+current simulated time: 660 min (max: 2880 min)
+total agents: 20931
+interval wall time: 0 days, 0 hours, 14 minutes, and 23.3781 seconds 
+total wall time: 0 days, 0 hours, 43 minutes, and 45.8497 seconds 
+
+current simulated time: 720 min (max: 2880 min)
+total agents: 21172
+interval wall time: 0 days, 0 hours, 13 minutes, and 2.44941 seconds 
+total wall time: 0 days, 0 hours, 56 minutes, and 48.2991 seconds 
+
+current simulated time: 780 min (max: 2880 min)
+total agents: 21420
+interval wall time: 0 days, 0 hours, 9 minutes, and 58.4871 seconds 
+total wall time: 0 days, 1 hours, 6 minutes, and 46.7862 seconds 
+
+current simulated time: 840 min (max: 2880 min)
+total agents: 21641
+interval wall time: 0 days, 0 hours, 8 minutes, and 33.9817 seconds 
+total wall time: 0 days, 1 hours, 15 minutes, and 20.7679 seconds 
+
+current simulated time: 900 min (max: 2880 min)
+total agents: 21890
+interval wall time: 0 days, 0 hours, 8 minutes, and 30.9361 seconds 
+total wall time: 0 days, 1 hours, 23 minutes, and 51.704 seconds 
+
+current simulated time: 960 min (max: 2880 min)
+total agents: 22156
+interval wall time: 0 days, 0 hours, 8 minutes, and 36.2455 seconds 
+total wall time: 0 days, 1 hours, 32 minutes, and 27.9495 seconds 
+
+current simulated time: 1020 min (max: 2880 min)
+total agents: 22370
+interval wall time: 0 days, 0 hours, 8 minutes, and 48.6155 seconds 
+total wall time: 0 days, 1 hours, 41 minutes, and 16.565 seconds 
+
+current simulated time: 1080 min (max: 2880 min)
+total agents: 22632
+interval wall time: 0 days, 0 hours, 8 minutes, and 33.7438 seconds 
+total wall time: 0 days, 1 hours, 49 minutes, and 50.3089 seconds 
+
+current simulated time: 1140 min (max: 2880 min)
+total agents: 22914
+interval wall time: 0 days, 0 hours, 8 minutes, and 19.8114 seconds 
+total wall time: 0 days, 1 hours, 58 minutes, and 10.1203 seconds 
+
+current simulated time: 1200 min (max: 2880 min)
+total agents: 23170
+interval wall time: 0 days, 0 hours, 8 minutes, and 41.9245 seconds 
+total wall time: 0 days, 2 hours, 6 minutes, and 52.045 seconds 
+
+current simulated time: 1260 min (max: 2880 min)
+total agents: 23426
+interval wall time: 0 days, 0 hours, 8 minutes, and 13.3112 seconds 
+total wall time: 0 days, 2 hours, 15 minutes, and 5.35621 seconds 
+
+current simulated time: 1320 min (max: 2880 min)
+total agents: 23714
+interval wall time: 0 days, 0 hours, 9 minutes, and 13.8837 seconds 
+total wall time: 0 days, 2 hours, 24 minutes, and 19.24 seconds 
+
+current simulated time: 1380 min (max: 2880 min)
+total agents: 24000
+interval wall time: 0 days, 0 hours, 8 minutes, and 37.0813 seconds 
+total wall time: 0 days, 2 hours, 32 minutes, and 56.3213 seconds 
+
+current simulated time: 1440 min (max: 2880 min)
+total agents: 24256
+interval wall time: 0 days, 0 hours, 9 minutes, and 4.22123 seconds 
+total wall time: 0 days, 2 hours, 42 minutes, and 0.542557 seconds 
+
+current simulated time: 1500 min (max: 2880 min)
+total agents: 24507
+interval wall time: 0 days, 0 hours, 11 minutes, and 43.7794 seconds 
+total wall time: 0 days, 2 hours, 53 minutes, and 44.322 seconds 
+
+current simulated time: 1560 min (max: 2880 min)
+total agents: 24763
+interval wall time: 0 days, 0 hours, 15 minutes, and 5.00086 seconds 
+total wall time: 0 days, 3 hours, 8 minutes, and 49.3229 seconds 
+
+current simulated time: 1620 min (max: 2880 min)
+total agents: 25030
+interval wall time: 0 days, 0 hours, 16 minutes, and 55.574 seconds 
+total wall time: 0 days, 3 hours, 25 minutes, and 44.8969 seconds 
+
+current simulated time: 1680 min (max: 2880 min)
+total agents: 25254
+interval wall time: 0 days, 0 hours, 16 minutes, and 43.6098 seconds 
+total wall time: 0 days, 3 hours, 42 minutes, and 28.5068 seconds 
+
+current simulated time: 1740 min (max: 2880 min)
+total agents: 25524
+interval wall time: 0 days, 0 hours, 17 minutes, and 1.79508 seconds 
+total wall time: 0 days, 3 hours, 59 minutes, and 30.3019 seconds 
+
+current simulated time: 1800 min (max: 2880 min)
+total agents: 25789
+interval wall time: 0 days, 0 hours, 17 minutes, and 3.44539 seconds 
+total wall time: 0 days, 4 hours, 16 minutes, and 33.7473 seconds 
+
+current simulated time: 1860 min (max: 2880 min)
+total agents: 26062
+interval wall time: 0 days, 0 hours, 17 minutes, and 12.1243 seconds 
+total wall time: 0 days, 4 hours, 33 minutes, and 45.8716 seconds 
+
+current simulated time: 1920 min (max: 2880 min)
+total agents: 26339
+interval wall time: 0 days, 0 hours, 17 minutes, and 27.2542 seconds 
+total wall time: 0 days, 4 hours, 51 minutes, and 13.1258 seconds 
+
+current simulated time: 1980 min (max: 2880 min)
+total agents: 26637
+interval wall time: 0 days, 0 hours, 17 minutes, and 37.6574 seconds 
+total wall time: 0 days, 5 hours, 8 minutes, and 50.7833 seconds 
+
+current simulated time: 2040 min (max: 2880 min)
+total agents: 26920
+interval wall time: 0 days, 0 hours, 17 minutes, and 25.7736 seconds 
+total wall time: 0 days, 5 hours, 26 minutes, and 16.5568 seconds 
+
+current simulated time: 2100 min (max: 2880 min)
+total agents: 27193
+interval wall time: 0 days, 0 hours, 18 minutes, and 15.9536 seconds 
+total wall time: 0 days, 5 hours, 44 minutes, and 32.5106 seconds 
+
+current simulated time: 2160 min (max: 2880 min)
+total agents: 27461
+interval wall time: 0 days, 0 hours, 17 minutes, and 44.657 seconds 
+total wall time: 0 days, 6 hours, 2 minutes, and 17.1677 seconds 
+
+current simulated time: 2220 min (max: 2880 min)
+total agents: 27732
+interval wall time: 0 days, 0 hours, 18 minutes, and 17.3382 seconds 
+total wall time: 0 days, 6 hours, 20 minutes, and 34.5059 seconds 
+
+current simulated time: 2280 min (max: 2880 min)
+total agents: 28024
+interval wall time: 0 days, 0 hours, 19 minutes, and 42.2703 seconds 
+total wall time: 0 days, 6 hours, 40 minutes, and 16.7762 seconds 
+
+current simulated time: 2340 min (max: 2880 min)
+total agents: 28319
+interval wall time: 0 days, 0 hours, 18 minutes, and 30.6562 seconds 
+total wall time: 0 days, 6 hours, 58 minutes, and 47.4324 seconds 
+
+current simulated time: 2400 min (max: 2880 min)
+total agents: 28582
+interval wall time: 0 days, 0 hours, 18 minutes, and 9.10702 seconds 
+total wall time: 0 days, 7 hours, 16 minutes, and 56.5395 seconds 
+
+current simulated time: 2460 min (max: 2880 min)
+total agents: 28904
+interval wall time: 0 days, 0 hours, 7 minutes, and 3.03546 seconds 
+total wall time: 0 days, 7 hours, 23 minutes, and 59.5749 seconds 
+
+current simulated time: 2520 min (max: 2880 min)
+total agents: 29198
+interval wall time: 0 days, 0 hours, 3 minutes, and 1.01779 seconds 
+total wall time: 0 days, 7 hours, 27 minutes, and 0.592733 seconds 
+
+current simulated time: 2580 min (max: 2880 min)
+total agents: 29468
+interval wall time: 0 days, 0 hours, 2 minutes, and 55.3773 seconds 
+total wall time: 0 days, 7 hours, 29 minutes, and 55.9701 seconds 
+
+current simulated time: 2640 min (max: 2880 min)
+total agents: 29777
+interval wall time: 0 days, 0 hours, 2 minutes, and 45.9499 seconds 
+total wall time: 0 days, 7 hours, 32 minutes, and 41.92 seconds 
+
+current simulated time: 2700 min (max: 2880 min)
+total agents: 30063
+interval wall time: 0 days, 0 hours, 2 minutes, and 41.7313 seconds 
+total wall time: 0 days, 7 hours, 35 minutes, and 23.6513 seconds 
+
+current simulated time: 2760 min (max: 2880 min)
+total agents: 30388
+interval wall time: 0 days, 0 hours, 3 minutes, and 39.7698 seconds 
+total wall time: 0 days, 7 hours, 39 minutes, and 3.42112 seconds 
+
+current simulated time: 2820 min (max: 2880 min)
+total agents: 30707
+interval wall time: 0 days, 0 hours, 3 minutes, and 23.1153 seconds 
+total wall time: 0 days, 7 hours, 42 minutes, and 26.5364 seconds 
+
+current simulated time: 2880 min (max: 2880 min)
+total agents: 30993
+interval wall time: 0 days, 0 hours, 2 minutes, and 47.226 seconds 
+total wall time: 0 days, 7 hours, 45 minutes, and 13.7624 seconds 
+

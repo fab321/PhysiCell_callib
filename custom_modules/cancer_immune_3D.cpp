@@ -66,8 +66,6 @@
 */
 
 #include "./cancer_immune_3D.h"
-#include "./json_saver.cpp" // Include helper directly
-
 
 Cell_Definition* pImmuneCell; 
 
